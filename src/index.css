@@ -1,0 +1,47 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Cormorant Garamond', Georgia, serif; background: #fafaf8; color: #1a1a18; overflow-x: hidden; }
+
+a { text-decoration: none; color: inherit; }
+button { cursor: pointer; font-family: inherit; }
+img { max-width: 100%; }
+ul { list-style: none; }
+
+/* Animations */
+@keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pulse { 0%,100% { transform: scale(1); opacity:.6; } 50% { transform: scale(1.12); opacity:1; } }
+@keyframes slideIn { from { transform: translateX(100%); } to { transform: translateX(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.marquee-track { animation: marquee 24s linear infinite; }
+.fade-up { animation: fadeUp 0.6s ease forwards; }
+.fade-in { animation: fadeIn 0.4s ease forwards; }
+.pulse-1 { animation: pulse 5s ease-in-out infinite; }
+.pulse-2 { animation: pulse 5s ease-in-out 2.5s infinite; }
+.slide-in { animation: slideIn 0.35s ease forwards; }
+.spinner { animation: spin 0.8s linear infinite; }
+
+/* Hover helpers */
+.hover-lift { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.1); }
+.product-img { transition: transform 0.5s ease; }
+.product-card:hover .product-img { transform: scale(1.05); }
+.product-overlay { opacity: 0; transition: opacity 0.3s ease; }
+.product-card:hover .product-overlay { opacity: 1; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f4f2ee; }
+::-webkit-scrollbar-thumb { background: #ccc; border-radius: 3px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hide-mobile { display: none !important; }
+  .show-mobile { display: flex !important; }
+}
+@media (max-width: 600px) {
+  .grid-2 { grid-template-columns: 1fr 1fr !important; }
+  .grid-1 { grid-template-columns: 1fr !important; }
+}
